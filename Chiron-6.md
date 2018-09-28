@@ -153,13 +153,13 @@ static member FromJson (_:Json<Shape>) =
 ### Primitives
 Primitives are a bit tricky, but given the ease at which new types are often created in F# applications, it is often helpful to be able to serialize these types as if they were a primitive.  For example, one may define a MAC address type as a single case DU:
 
-```
+```fsharp
 type MacAddress = MacAddress of uint8 * uint8 * uint8 * uint8 * uint8 * uint8
 ```
 
 One might prefer to represent this type in JSON as the typical `string` format, like `30-56-0D-8D-B0-38`.
 
-```
+```fsharp
 type MacAddress with
     static member ToJson (MacAddress(b1, b2, b3, b4, b5, b6)) =
         sprintf "%02X-%02X-%02X-%02X-%02X-%02X" b1 b2 b3 b4 b5 b6
